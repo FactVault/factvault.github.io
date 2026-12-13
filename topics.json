@@ -59,7 +59,9 @@
     "title": "Does the Mozart Effect Really Make You Smarter?",
     "category": "psychology",
     "notes": "Original 1993 study and failed replications",
-    "done": false
+    "done": true,
+    "slug": "does-the-mozart-effect-really-make-you-smarter",
+    "published": "2026-12-12"
   },
   {
     "title": "What Happened to the Lost Colony of Roanoke?",
