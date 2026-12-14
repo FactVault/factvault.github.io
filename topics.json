@@ -67,7 +67,9 @@
     "title": "What Happened to the Lost Colony of Roanoke?",
     "category": "mystery",
     "notes": "Evidence for and against each theory",
-    "done": false
+    "done": true,
+    "slug": "what-happened-to-the-lost-colony-of-roanoke",
+    "published": "2026-12-13"
   },
   {
     "title": "What Do Historians Know About the Council of Nicaea?",
