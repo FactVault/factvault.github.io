@@ -75,7 +75,9 @@
     "title": "What Do Historians Know About the Council of Nicaea?",
     "category": "theology",
     "notes": "Separate documented facts from popular claims",
-    "done": false
+    "done": true,
+    "slug": "what-do-historians-know-about-the-council-of-nicaea",
+    "published": "2026-12-14"
   },
   {
     "title": "Why Do We Feel Deja Vu?",
