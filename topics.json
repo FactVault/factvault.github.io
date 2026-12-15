@@ -83,7 +83,9 @@
     "title": "Why Do We Feel Deja Vu?",
     "category": "science",
     "notes": "Memory-based explanations and research",
-    "done": false
+    "done": true,
+    "slug": "why-do-we-feel-d-j-vu",
+    "published": "2026-12-15"
   },
   {
     "title": "What Caused the Bronze Age Collapse?",
