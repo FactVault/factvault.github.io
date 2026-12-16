@@ -91,7 +91,9 @@
     "title": "What Caused the Bronze Age Collapse?",
     "category": "history",
     "notes": "Competing theories and the evidence",
-    "done": false
+    "done": true,
+    "slug": "what-caused-the-bronze-age-collapse",
+    "published": "2026-12-16"
   },
   {
     "title": "Is the 10,000-Hour Rule of Expertise True?",
