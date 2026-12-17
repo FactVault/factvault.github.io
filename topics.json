@@ -99,7 +99,9 @@
     "title": "Is the 10,000-Hour Rule of Expertise True?",
     "category": "psychology",
     "notes": "Ericsson's research vs the popular claim",
-    "done": false
+    "done": true,
+    "slug": "is-the-10-000-hour-rule-of-expertise-true",
+    "published": "2026-12-17"
   },
   {
     "title": "What Is Dark Matter, and How Do We Know It Exists?",
