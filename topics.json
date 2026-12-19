@@ -107,6 +107,8 @@
     "title": "What Is Dark Matter, and How Do We Know It Exists?",
     "category": "mystery",
     "notes": "Observational evidence and alternative theories",
-    "done": false
+    "done": true,
+    "slug": "what-is-dark-matter-and-how-do-we-know-it-exists",
+    "published": "2026-12-18"
   }
 ]
