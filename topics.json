@@ -110,5 +110,97 @@
     "done": true,
     "slug": "what-is-dark-matter-and-how-do-we-know-it-exists",
     "published": "2026-12-18"
+  },
+  {
+    "title": "What Caused the Dancing Plague of 1518?",
+    "category": "history",
+    "notes": "Examines historical primary sources and modern theories including mass psychogenic illness and ergot poisoning.",
+    "done": true,
+    "slug": "what-caused-the-dancing-plague-of-1518",
+    "published": "2026-12-20"
+  },
+  {
+    "title": "How Did the Antikythera Mechanism Work?",
+    "category": "history",
+    "notes": "Analyzes CT scanning data and mechanical reconstructions of the ancient Greek astronomical computer.",
+    "done": false
+  },
+  {
+    "title": "What Do Roman Concrete Formulations Reveal About Ancient Engineering?",
+    "category": "history",
+    "notes": "Reviews recent materials science discoveries regarding quicklime, volcanic ash, and self-healing chemical reactions.",
+    "done": false
+  },
+  {
+    "title": "How Do Migratory Birds Navigate Using Quantum Magnetoreception?",
+    "category": "science",
+    "notes": "Explores radical pair biochemistry in cryptochrome proteins located in avian eyes.",
+    "done": false
+  },
+  {
+    "title": "What Caused the Tunguska Event of 1908?",
+    "category": "science",
+    "notes": "Evaluates seismic, tree-ring, and micro-particle evidence for a stony asteroid airburst over Siberia.",
+    "done": false
+  },
+  {
+    "title": "Why Is Tardigrade Anhydrobiosis So Resilient?",
+    "category": "science",
+    "notes": "Investigates intrinsically disordered proteins and cellular glassification that permit survival in extreme environments.",
+    "done": false
+  },
+  {
+    "title": "What Do the Nag Hammadi Codices Reveal About Early Gnostic Christianity?",
+    "category": "theology",
+    "notes": "Analyzes the 4th-century Coptic texts to trace theological diversity prior to canon consolidation.",
+    "done": false
+  },
+  {
+    "title": "How Was the Hebrew Bible Text Transmitted Before the Masoretes?",
+    "category": "theology",
+    "notes": "Compares textual variations among the Samaritan Pentateuch, Septuagint, and early manuscript traditions.",
+    "done": false
+  },
+  {
+    "title": "What Is the Archaeological Evidence for the Tel Dan Stele and King David?",
+    "category": "theology",
+    "notes": "Examines the 9th-century BCE inscription referencing the 'House of David' alongside epigraphic analyses.",
+    "done": false
+  },
+  {
+    "title": "Does the Placebo Effect Work Even When Patients Know It Is a Placebo?",
+    "category": "psychology",
+    "notes": "Reviews clinical trial data on open-label placebos and neurobiological conditioning pathways.",
+    "done": false
+  },
+  {
+    "title": "Why Do False Memories Form so Easily in Human Cognition?",
+    "category": "psychology",
+    "notes": "Details experimental findings on memory reconsolidation, misinformation effects, and neural source monitoring.",
+    "done": false
+  },
+  {
+    "title": "What Is the Impostor Phenomenon, and Who Is Most Susceptible?",
+    "category": "psychology",
+    "notes": "Analyzes psychological research on attribution bias, perfectionism, and high-achieving populations.",
+    "done": false
+  },
+  {
+    "title": "What Does Science Know About the Voynich Manuscript's Cipher?",
+    "category": "mystery",
+    "notes": "Evaluates radiocarbon dating, statistical entropy analysis of the text, and botanical identification efforts.",
+    "done": false
+  },
+  {
+    "title": "What Happened to the Mary Celeste and Its Crew?",
+    "category": "mystery",
+    "notes": "Examines admiralty court records, cargo manifests, and fluid dynamics models explaining ship abandonment.",
+    "done": false
+  },
+  {
+    "title": "What Caused the Dyatlov Pass Incident?",
+    "category": "mystery",
+    "notes": "Reviews 2021 slab avalanche physics modeling alongside original Soviet investigative logs and trauma data.",
+    "done": false
   }
 ]
