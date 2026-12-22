@@ -123,7 +123,9 @@
     "title": "How Did the Antikythera Mechanism Work?",
     "category": "history",
     "notes": "Analyzes CT scanning data and mechanical reconstructions of the ancient Greek astronomical computer.",
-    "done": false
+    "done": true,
+    "slug": "how-did-the-antikythera-mechanism-work",
+    "published": "2026-12-21"
   },
   {
     "title": "What Do Roman Concrete Formulations Reveal About Ancient Engineering?",
