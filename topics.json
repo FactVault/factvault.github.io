@@ -131,7 +131,9 @@
     "title": "What Do Roman Concrete Formulations Reveal About Ancient Engineering?",
     "category": "history",
     "notes": "Reviews recent materials science discoveries regarding quicklime, volcanic ash, and self-healing chemical reactions.",
-    "done": false
+    "done": true,
+    "slug": "what-do-roman-concrete-formulations-reveal-about-ancient-eng",
+    "published": "2026-12-23"
   },
   {
     "title": "How Do Migratory Birds Navigate Using Quantum Magnetoreception?",
