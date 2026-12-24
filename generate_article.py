@@ -581,7 +581,7 @@ def render(a, cat, slug, sources, date_txt, mins, imgs=None):
 
     hero_html = fig(hero, True) if hero else (f'<img class="article-img" src="{uri}" alt="{html.escape(a["title"])}"/>\n'
                                               '    <p class="img-caption">Illustration · FactVault Research</p>')
-    tags = [str(t) for t in a.get("tags", [])][:2]
+    tags = [t for t in dict.fromkeys(str(t).strip() for t in a.get("tags", [])) if t and t.lower() != c["label"].lower()][:2]
     w = a["title"].split()
     h1 = html.escape(a["title"]) if len(w) < 5 else html.escape(" ".join(w[:-3])) + " <em>" + html.escape(" ".join(w[-3:])) + "</em>"
 
@@ -814,9 +814,72 @@ def fix_image_css(site):
     return site.replace("</style>", "    " + css + "\n  </style>", 1)
 
 
+FIG_RE = re.compile(r'<figure class="article-figure">.*?</figure>', re.S)
+CARD_RE = re.compile(r"(<div class=\"post-card\" onclick=\"showPage\('[a-z0-9-]+'\)\">\s*<img class=\"post-card-img\" src=\")([^\"]+)(\".*?"
+                     r"<div class=\"post-card-cat\">(.*?)</div>\s*<div class=\"post-card-title\">(.*?)</div>)", re.S)
+
+
+def repair_missing_images(site):
+    """If a picture file is not in the repo, put that spot back to the plain banner so the article can be redone."""
+    missing = {r for r in set(re.findall(r'src="(images/[^"]+)"', site)) if not (ROOT / r).exists()}
+    if not missing:
+        return site
+    log(f"{len(missing)} picture files are referenced but missing - restoring plain banners so they can be redone")
+
+    def card(m):
+        if m.group(2) not in missing:
+            return m.group(0)
+        label = _text(m.group(4))
+        cat = next((k for k, v in CATS.items() if v["label"] in label), "mystery")
+        return m.group(1) + svg_uri(cat, _text(m.group(5))) + m.group(3)
+
+    site = CARD_RE.sub(card, site)
+    edits = []
+    for m in ARTICLE_ANY.finditer(site):
+        inner = m.group(2)
+        if not any(f'src="{r}"' in inner for r in missing):
+            continue
+        pages = list(re.finditer(r'<div class="page" id="page-([a-z0-9-]+)"([^>]*)>', site[:m.start()]))
+        if not pages:
+            continue
+        catm = re.search(r'data-cat="([a-z]+)"', pages[-1].group(2))
+        h1 = _text((re.findall(r"<h1>(.*?)</h1>", site[pages[-1].start():m.start()], re.S) or [""])[-1])
+
+        def fix_fig(fm):
+            src = re.search(r'src="(images/[^"]+)"', fm.group(0)).group(1)
+            if src not in missing:
+                return fm.group(0)
+            if 'fetchpriority="high"' in fm.group(0) and catm and catm.group(1) in CATS:
+                return (f'<img class="article-img" src="{svg_uri(catm.group(1), h1)}" alt="{html.escape(h1)}"/>\n'
+                        '    <p class="img-caption">Illustration · FactVault Research</p>')
+            return ""
+        edits.append((m.start(), m.end(), f'<article class="article-body">{FIG_RE.sub(fix_fig, inner)}</article>'))
+    for a, b, rep in reversed(edits):
+        site = site[:a] + rep + site[b:]
+    return site
+
+
+def fix_duplicate_badges(site):
+    """A tag that repeats the category name (History, Engineering, History) is shown only once."""
+    def row(m):
+        seen, spans = set(), re.findall(r'<span class="badge [^"]*">.*?</span>', m.group(1), re.S)
+        keep = [sp for sp in spans if not (_text(sp).lower() in seen or seen.add(_text(sp).lower()))]
+        return f'<div class="badge-row">{"".join(keep)}</div>' if len(keep) < len(spans) else m.group(0)
+
+    def cat(m):
+        parts = [x for x in m.group(1).split(" · ")]
+        seen = set()
+        keep = [x for x in parts if not (x.lower() in seen or seen.add(x.lower()))]
+        return f'<div class="hero-category">{" · ".join(keep)}</div>' if len(keep) < len(parts) else m.group(0)
+    site = re.sub(r'<div class="badge-row">(.*?)</div>', row, site, flags=re.S)
+    return re.sub(r'<div class="hero-category">(.*?)</div>', cat, site, flags=re.S)
+
+
 SITE_FIXES = [("Contact form: Send button now works and reports real errors", fix_contact_form),
               ("Search tags: icons, social preview and structured data so Google knows what FactVault is", fix_search_head),
-              ("Picture styles for article images and credits", fix_image_css)]
+              ("Picture styles for article images and credits", fix_image_css),
+              ("Tidied repeated tags", fix_duplicate_badges),
+              ("Articles whose picture files were missing were put back to the plain banner and will be redone", repair_missing_images)]
 
 
 def apply_fixes(site):
