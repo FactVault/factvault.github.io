@@ -155,7 +155,9 @@
     "title": "Why Is Tardigrade Anhydrobiosis So Resilient?",
     "category": "science",
     "notes": "Investigates intrinsically disordered proteins and cellular glassification that permit survival in extreme environments.",
-    "done": false
+    "done": true,
+    "slug": "why-is-tardigrade-anhydrobiosis-so-resilient",
+    "published": "2026-12-25"
   },
   {
     "title": "What Do the Nag Hammadi Codices Reveal About Early Gnostic Christianity?",
