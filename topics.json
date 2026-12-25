@@ -147,7 +147,9 @@
     "title": "What Caused the Tunguska Event of 1908?",
     "category": "science",
     "notes": "Evaluates seismic, tree-ring, and micro-particle evidence for a stony asteroid airburst over Siberia.",
-    "done": false
+    "done": true,
+    "slug": "what-caused-the-tunguska-event-of-1908",
+    "published": "2026-12-25"
   },
   {
     "title": "Why Is Tardigrade Anhydrobiosis So Resilient?",
