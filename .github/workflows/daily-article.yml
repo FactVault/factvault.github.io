@@ -2,8 +2,9 @@ name: Daily article draft
 
 on:
   schedule:
-    - cron: "30 2 * * *"   # every day 03:30 UTC = 9:00 AM India time
-  workflow_dispatch:        # lets you run it by hand: Actions tab > Run workflow
+    - cron: "13 1 * * *"   # main try: 6:43 AM India time (GitHub is often 10-60 min late)
+    - cron: "43 2 * * *"   # backup try: 8:13 AM India time (skips itself if an article is already done today)
+  workflow_dispatch:        # run by hand: Actions tab > Daily article draft > Run workflow
 
 permissions:
   contents: write
@@ -23,7 +24,7 @@ jobs:
         run: |
           OPEN=$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("article/"))] | length')
           echo "open=$OPEN" >> "$GITHUB_OUTPUT"
-          if [ "$OPEN" != "0" ]; then echo "An article pull request is still open - skipping today. Merge or close it."; fi
+          if [ "$OPEN" != "0" ]; then echo "An article pull request is still open - skipping. Merge or close it."; fi
 
       - name: Write the article
         if: steps.gate.outputs.open == '0'
@@ -34,12 +35,13 @@ jobs:
       - name: Open the pull request
         if: steps.gate.outputs.open == '0'
         run: |
-          git diff --quiet && { echo "No changes were made"; exit 1; }
+          git diff --quiet && { echo "Nothing to publish this time."; exit 0; }
           BRANCH="article/$(date -u +%Y-%m-%d-%H%M)"
           git config user.name "FactVault Bot"
           git config user.email "factvault-bot@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add index.html topics.json
+          if [ -d images ]; then git add images; fi
           git commit -m "$(cat /tmp/pr_title.txt)"
           git push origin "$BRANCH"
           BASE=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
