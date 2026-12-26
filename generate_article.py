@@ -875,10 +875,19 @@ def fix_duplicate_badges(site):
     return re.sub(r'<div class="hero-category">(.*?)</div>', cat, site, flags=re.S)
 
 
+def fix_about_photo(site):
+    """Use the photo file duke-matthew-photo.jpg (once it is in the repo) for the About page picture."""
+    if not (ROOT / "duke-matthew-photo.jpg").exists():
+        return site
+    return re.sub(r'(<img src=")data:image/jpeg;base64,[^"]+(" class="about-avatar-img")',
+                  lambda m: m.group(1) + "duke-matthew-photo.jpg" + m.group(2), site, count=1)
+
+
 SITE_FIXES = [("Contact form: Send button now works and reports real errors", fix_contact_form),
               ("Search tags: icons, social preview and structured data so Google knows what FactVault is", fix_search_head),
               ("Picture styles for article images and credits", fix_image_css),
               ("Tidied repeated tags", fix_duplicate_badges),
+              ("About page: new profile photo", fix_about_photo),
               ("Articles whose picture files were missing were put back to the plain banner and will be redone", repair_missing_images)]
 
 
