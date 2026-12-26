@@ -876,18 +876,26 @@ def fix_duplicate_badges(site):
 
 
 def fix_about_photo(site):
-    """Use the photo file duke-matthew-photo.jpg (once it is in the repo) for the About page picture."""
-    if not (ROOT / "duke-matthew-photo.jpg").exists():
+    """Use the photo file in the repo for the About page: duke-matthew-full.jpg (whole photo, shown as a portrait)
+    if present, otherwise duke-matthew-photo.jpg (round avatar)."""
+    full = (ROOT / "duke-matthew-full.jpg").exists()
+    name = "duke-matthew-full.jpg" if full else ("duke-matthew-photo.jpg" if (ROOT / "duke-matthew-photo.jpg").exists() else "")
+    if not name:
         return site
-    return re.sub(r'(<img src=")data:image/jpeg;base64,[^"]+(" class="about-avatar-img")',
-                  lambda m: m.group(1) + "duke-matthew-photo.jpg" + m.group(2), site, count=1)
+    site = re.sub(r'(<img src=")(?:data:image/jpeg;base64,[^"]+|duke-matthew-(?:photo|full)\.jpg)(" class="about-avatar-img")',
+                  lambda m: m.group(1) + name + m.group(2), site, count=1)
+    if full and ".about-avatar-img{width:min(" not in site and "</style>" in site:
+        css = (".about-avatar-img{width:min(340px,86%);height:auto;aspect-ratio:3/4;border-radius:14px;"
+               "object-fit:cover;object-position:center top;}")
+        site = site.replace("</style>", "    " + css + "\n  </style>", 1)
+    return site
 
 
 SITE_FIXES = [("Contact form: Send button now works and reports real errors", fix_contact_form),
               ("Search tags: icons, social preview and structured data so Google knows what FactVault is", fix_search_head),
               ("Picture styles for article images and credits", fix_image_css),
               ("Tidied repeated tags", fix_duplicate_badges),
-              ("About page: new profile photo", fix_about_photo),
+              ("About page: your photo", fix_about_photo),
               ("Articles whose picture files were missing were put back to the plain banner and will be redone", repair_missing_images)]
 
 
