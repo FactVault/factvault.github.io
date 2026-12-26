@@ -163,7 +163,9 @@
     "title": "What Do the Nag Hammadi Codices Reveal About Early Gnostic Christianity?",
     "category": "theology",
     "notes": "Analyzes the 4th-century Coptic texts to trace theological diversity prior to canon consolidation.",
-    "done": false
+    "done": true,
+    "slug": "what-do-the-nag-hammadi-codices-reveal-about-early-gnostic-c",
+    "published": "2026-12-26"
   },
   {
     "title": "How Was the Hebrew Bible Text Transmitted Before the Masoretes?",
