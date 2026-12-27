@@ -171,7 +171,9 @@
     "title": "How Was the Hebrew Bible Text Transmitted Before the Masoretes?",
     "category": "theology",
     "notes": "Compares textual variations among the Samaritan Pentateuch, Septuagint, and early manuscript traditions.",
-    "done": false
+    "done": true,
+    "slug": "before-the-masoretes-how-was-the-hebrew-bible-transmitted",
+    "published": "2026-12-27"
   },
   {
     "title": "What Is the Archaeological Evidence for the Tel Dan Stele and King David?",
