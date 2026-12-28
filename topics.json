@@ -179,7 +179,9 @@
     "title": "What Is the Archaeological Evidence for the Tel Dan Stele and King David?",
     "category": "theology",
     "notes": "Examines the 9th-century BCE inscription referencing the 'House of David' alongside epigraphic analyses.",
-    "done": false
+    "done": true,
+    "slug": "what-is-the-archaeological-evidence-for-the-tel-dan-stele-an",
+    "published": "2026-12-28"
   },
   {
     "title": "Does the Placebo Effect Work Even When Patients Know It Is a Placebo?",
