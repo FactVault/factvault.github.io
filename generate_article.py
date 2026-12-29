@@ -122,7 +122,7 @@ RULES
 - Do not write URLs. Cite sources only through "wiki_title" values taken EXACTLY from the grounding list.
 - Use *italic* and **bold** sparingly. No HTML.
 - Length: 1300-2200 words across 5-6 sections. Short paragraphs (2-4 sentences).
-{feedback}
+{extra}{feedback}
 Return ONLY JSON in this shape:
 {{
  "title": "headline, ideally a question",
@@ -439,6 +439,7 @@ def write_article(topic, sources, feedback="", menu=None):
     fb = f"\nFIX THESE PROBLEMS FROM YOUR LAST ATTEMPT: {feedback}\n" if feedback else ""
     return gemini(PROMPT.format(title=topic["title"], cat=CATS[topic["category"]]["label"],
                                 notes=topic.get("notes", "none"), sources=src_text, images=menu_text(menu or []),
+                                extra=(CAT_STYLE.get(topic["category"], "") + "\n") if CAT_STYLE.get(topic["category"]) else "",
                                 feedback=fb), timeout=200)
 
 
@@ -703,6 +704,80 @@ def is_repeat(title, used_titles):
         if a and b and len(a & b) / min(len(a), len(b)) >= 0.6:
             return True
     return False
+
+
+# ------------------------------------------------------------- topic mix
+# Share of articles per category (edit the numbers to change the mix; they do not have to add up to 1).
+CATEGORY_WEIGHTS = {"mystery": 0.30, "science": 0.22, "history": 0.20, "psychology": 0.18, "theology": 0.10}
+CAT_STYLE = {
+    "mystery": ("- This is a MYSTERY piece and may have a dark or eerie subject. Open with a short atmospheric scene (2-3 sentences, factual, "
+                "no invented details), then separate what is documented, what is legend, the rival explanations, and what stays unexplained. "
+                "Never present folklore or ghost stories as fact. No gore. Never accuse real, living people. If the subject is eerie or "
+                'horror-flavoured, include the tag "Horror".'),
+    "theology": ("- Treat every tradition respectfully, as a historian would: say what the sources and archaeology show and how scholars "
+                 "disagree. No preaching, and no promoting or attacking any faith."),
+}
+CAT_IDEAS = {
+    "mystery": ("eerie or horror-flavoured but evidence-based subjects: unexplained disappearances and ghost ships, haunted or abandoned "
+                "places and the science behind them, urban legends and folklore monsters traced to their real origins, mass hysteria and "
+                "strange outbreaks, cursed-object stories, unsolved historical cases, deep-sea and space oddities. Mix the types."),
+    "science": "biology, physics, space, the human body, strange natural phenomena, how we know what we know.",
+    "history": "documented events, ancient engineering, lost civilizations, historical myths versus records, famous forgeries and hoaxes.",
+    "psychology": "memory, perception, sleep, fear, group behaviour, famous experiments and what replicated.",
+    "theology": ("comparative religion, history of ideas, archaeology of sacred sites, mythology and philosophy. At most one of these may "
+                 "be about any single religion."),
+}
+
+
+def pick_topic(topics):
+    """Next topic: a manual 'priority' one first, otherwise the most under-served category (never the same one twice in a row)."""
+    pend = [t for t in topics if not t.get("done") and t.get("category") in CATS]
+    first = next((t for t in pend if t.get("priority")), None)
+    if first:
+        return first
+    done = sorted([(t.get("published", ""), i, t) for i, t in enumerate(topics) if t.get("done")], key=lambda x: x[:2])
+    recent = [t for _, _, t in done][-20:]
+    last = recent[-1]["category"] if recent else None
+    have = {c: sum(1 for t in recent if t["category"] == c) for c in CATS}
+    cats = [c for c in CATEGORY_WEIGHTS if any(t["category"] == c for t in pend)]
+    if len(cats) > 1 and last in cats:
+        cats.remove(last)
+    if not cats:
+        return None
+    n = len(recent) + 1
+    best = max(cats, key=lambda c: (CATEGORY_WEIGHTS[c] * n - have[c], CATEGORY_WEIGHTS[c]))
+    return next(t for t in pend if t["category"] == best)
+
+
+def refill_category(topics, cat, used_titles):
+    waiting = [t["title"] for t in topics if not t.get("done")]
+    recent = list(dict.fromkeys(list(used_titles) + waiting))[-500:]
+    for _ in range(2):
+        r = gemini(f'Suggest 6 new article topics for FactVault, an evidence-based blog, in the category "{CATS[cat]["label"]}": '
+                   f"{CAT_IDEAS.get(cat, '')} Each must be answerable with real evidence (documented history, published research, or a "
+                   "well-known unresolved question), non-sensational, and clearly DIFFERENT from every one of these existing titles: "
+                   f'{json.dumps(recent, ensure_ascii=False)}. Vary the angle: no two of the six on the same subject. '
+                   'JSON: {"topics": [{"title": "...", "notes": "angle, 1 line"}]}', 0.9)
+        added = 0
+        for t in (r.get("topics", []) if isinstance(r, dict) else []):
+            if isinstance(t, dict) and t.get("title") and not is_repeat(t["title"], recent):
+                topics.append({"title": t["title"], "category": cat, "notes": t.get("notes", ""), "done": False})
+                recent.append(t["title"])
+                added += 1
+        if added:
+            log(f"Added {added} new {cat} topics")
+            return added
+    return 0
+
+
+def ensure_supply(topics, used_titles):
+    """Keep at least 2 topics waiting in every category, so no category runs dry and the mix stays varied."""
+    for cat in CATEGORY_WEIGHTS:
+        if sum(1 for t in topics if not t.get("done") and t.get("category") == cat) < 2:
+            try:
+                refill_category(topics, cat, used_titles)
+            except Exception as e:
+                log(f"Could not refill {cat}:", repr(e))
 
 
 def refill(topics, used_titles):
@@ -1047,20 +1122,36 @@ def upgrade_old_articles(site, skip=()):
     return site, done
 
 
+def recently_published(topics, hours=18):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for t in topics:
+        stamp = t.get("published_at")
+        if stamp:
+            try:
+                when = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                if (now - when).total_seconds() < hours * 3600:
+                    return True
+            except ValueError:
+                pass
+        elif t.get("published") == now.date().isoformat():
+            return True
+    return False
+
+
 def main():
     topics = json.loads(TOPICS.read_text(encoding="utf-8"))
-    # Scheduled runs are tried more than once a day as a backup; only one article per day.
+    # Scheduled runs are tried several times as a backup; only one article per ~day.
     # (A run you start by hand always goes ahead.)
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and any(
-            t.get("published") == datetime.date.today().isoformat() for t in topics):
-        log("An article was already written today - nothing to do.")
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and recently_published(topics):
+        log("An article was already written in the last 18 hours - nothing to do.")
         return
     site = INDEX.read_text(encoding="utf-8")
     site, fixes = apply_fixes(site)
     used = [t["title"] for t in topics] + re.findall(r'class="post-card-title">([^<]+)<', site)
+    ensure_supply(topics, used)
     if not any(not t.get("done") for t in topics):
         refill(topics, used)
-    topic = next((t for t in topics if not t.get("done") and t.get("category") in CATS), None)
+    topic = pick_topic(topics)
     if not topic:
         sys.exit("No usable topics in topics.json.")
     log("Topic:", topic["title"])
@@ -1118,7 +1209,8 @@ def main():
     except Exception as e:
         log("Older-article pictures skipped:", repr(e))
     INDEX.write_text(site, encoding="utf-8")
-    topic.update(done=True, slug=slug, published=today.isoformat())
+    topic.update(done=True, slug=slug, published=today.isoformat(),
+                 published_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
     TOPICS.write_text(json.dumps(topics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     title = f"New article: {art['title']}"

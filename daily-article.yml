@@ -2,8 +2,11 @@ name: Daily article draft
 
 on:
   schedule:
-    - cron: "13 1 * * *"   # main try: 6:43 AM India time (GitHub is often 10-60 min late)
-    - cron: "43 2 * * *"   # backup try: 8:13 AM India time (skips itself if an article is already done today)
+    # GitHub has been starting these 6-8 hours late, so they are set early (23:13, 00:43 and 02:37 India time).
+    # The first one to start makes the article; the others see it and stop by themselves.
+    - cron: "43 17 * * *"
+    - cron: "13 19 * * *"
+    - cron: "7 21 * * *"
   workflow_dispatch:        # run by hand: Actions tab > Daily article draft > Run workflow
 
 permissions:
