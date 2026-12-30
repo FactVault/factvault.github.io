@@ -205,7 +205,10 @@
     "title": "What Does Science Know About the Voynich Manuscript's Cipher?",
     "category": "mystery",
     "notes": "Evaluates radiocarbon dating, statistical entropy analysis of the text, and botanical identification efforts.",
-    "done": false
+    "done": true,
+    "slug": "what-does-science-know-about-the-voynich-manuscript-s-cipher",
+    "published": "2026-12-29",
+    "published_at": "2026-12-29T05:18:57+00:00"
   },
   {
     "title": "What Happened to the Mary Celeste and Its Crew?",
@@ -217,6 +220,114 @@
     "title": "What Caused the Dyatlov Pass Incident?",
     "category": "mystery",
     "notes": "Reviews 2021 slab avalanche physics modeling alongside original Soviet investigative logs and trauma data.",
+    "done": false
+  },
+  {
+    "title": "Why Do Humans Get Goosebumps? The Evolutionary Vestige of Piloerection",
+    "category": "science",
+    "notes": "Angle: Human physiology and evolutionary biology behind vestigial reflex responses.",
+    "done": false
+  },
+  {
+    "title": "How Paleomagnetism Proves Earth's Magnetic Field Has Reversed Hundreds of Times",
+    "category": "science",
+    "notes": "Angle: Geophysics and oceanic crust data revealing planetary magnetic flips.",
+    "done": false
+  },
+  {
+    "title": "What Cassini's Detection of Molecular Hydrogen Reveals About Enceladus's Subsurface Ocean",
+    "category": "science",
+    "notes": "Angle: Planetary astrophysics and habitability markers in the outer Solar System.",
+    "done": false
+  },
+  {
+    "title": "How Chemosynthesis Sustains Deep-Sea Hydrothermal Vent Ecosystems Without Sunlight",
+    "category": "science",
+    "notes": "Angle: Marine biology and non-photosynthetic primary production in extreme environments.",
+    "done": false
+  },
+  {
+    "title": "How Ice Rafts and Wind Solve the Mystery of Racetrack Playa's Sailing Stones",
+    "category": "science",
+    "notes": "Angle: Strange natural phenomena explained through empirical geological tracking.",
+    "done": false
+  },
+  {
+    "title": "How Tree Rings Correct Carbon Dating: The Science of Dendrochronological Calibration",
+    "category": "science",
+    "notes": "Angle: How we know what we know—radiometric measurement calibration and historical verification.",
+    "done": false
+  },
+  {
+    "title": "How Did Persian Qanats Sustain Ancient Agriculture Across Arid Deserts?",
+    "category": "history",
+    "notes": "Ancient engineering angle examining hydrological physics, slope maintenance, and subterranean aqueduct construction.",
+    "done": false
+  },
+  {
+    "title": "What Caused the 'Year Without a Summer' in 1816, and How Was It Documented Globally?",
+    "category": "history",
+    "notes": "Documented historic event angle analyzing Mount Tambora's volcanic aerosol impact using ice-core data and historical crop logs.",
+    "done": false
+  },
+  {
+    "title": "What Does Göbekli Tepe Reveal About Pre-Agricultural Human Organization?",
+    "category": "history",
+    "notes": "Lost civilizations/archaeology angle analyzing radiocarbon dates and megalithic stone construction prior to sedentary farming.",
+    "done": false
+  },
+  {
+    "title": "How Was the Piltdown Man Hoax Exposed by 20th-Century Science?",
+    "category": "history",
+    "notes": "Famous forgeries angle detailing the fluorine testing, microscopy, and archival work that uncovered the paleoanthropological fraud.",
+    "done": false
+  },
+  {
+    "title": "What Does Archaeological Evidence at Hisarlik Reveal About the Historical Trojan War?",
+    "category": "history",
+    "notes": "Historical myths versus records angle comparing Hittite diplomatic tablets and destructions layers at Troy VI/VIIa to epic poetry.",
+    "done": false
+  },
+  {
+    "title": "What Physical Evidence Confirms Norse Settlement at L’Anse aux Meadows?",
+    "category": "history",
+    "notes": "Documented history/exploration angle evaluating iron slag artifacts, boat-repair tools, and cosmic-ray dendrochronological dating.",
+    "done": false
+  },
+  {
+    "title": "What Does Archaeoacoustics Reveal About Temple Architecture and Sound Design at Maya Sacred Sites?",
+    "category": "theology",
+    "notes": "Acoustic archaeology angle examining how ancient architectural engineering shaped ritual soundscapes.",
+    "done": false
+  },
+  {
+    "title": "What Does Comparative Linguistics Reveal About the Pre-Historic Proto-Indo-European Pantheon?",
+    "category": "theology",
+    "notes": "Comparative mythology angle reconstructing unwritten pantheons through historical linguistic reconstruction.",
+    "done": false
+  },
+  {
+    "title": "What Was the Mihna, and What Did It Reveal About the Early Islamic Debate Over Reason and Scripture?",
+    "category": "theology",
+    "notes": "History of ideas angle analyzing the 9th-century Abbasid theological crisis surrounding rationalist theology.",
+    "done": false
+  },
+  {
+    "title": "How Did Classical Indian Philosophers Formally Debate the Existence of the Self vs. 'No-Self'?",
+    "category": "theology",
+    "notes": "Philosophical epistemology angle exploring documented logical disputes between classical Buddhist and Nyaya scholars.",
+    "done": false
+  },
+  {
+    "title": "What Does Archaeobotanical Evidence Reveal About the Ritual Drink 'Haoma' in Early Zoroastrianism?",
+    "category": "theology",
+    "notes": "Archaeobotany and ritual history angle investigating material evidence for ancient Persian religious practices.",
+    "done": false
+  },
+  {
+    "title": "What Do the Mawangdui Silk Manuscripts Reveal About the Early Development of Philosophical Daoism?",
+    "category": "theology",
+    "notes": "Paleography and manuscript discovery angle analyzing 2nd-century BCE texts uncovered in Han dynasty tombs.",
     "done": false
   }
 ]
