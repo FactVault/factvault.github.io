@@ -187,7 +187,10 @@
     "title": "Does the Placebo Effect Work Even When Patients Know It Is a Placebo?",
     "category": "psychology",
     "notes": "Reviews clinical trial data on open-label placebos and neurobiological conditioning pathways.",
-    "done": false
+    "done": true,
+    "slug": "does-the-placebo-effect-work-even-when-patients-know-it-is-a",
+    "published": "2026-12-30",
+    "published_at": "2026-12-30T07:58:53+00:00"
   },
   {
     "title": "Why Do False Memories Form so Easily in Human Cognition?",
