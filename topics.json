@@ -217,7 +217,10 @@
     "title": "What Happened to the Mary Celeste and Its Crew?",
     "category": "mystery",
     "notes": "Examines admiralty court records, cargo manifests, and fluid dynamics models explaining ship abandonment.",
-    "done": false
+    "done": true,
+    "slug": "what-happened-to-the-mary-celeste-and-its-crew",
+    "published": "2026-12-31",
+    "published_at": "2026-12-31T07:59:59+00:00"
   },
   {
     "title": "What Caused the Dyatlov Pass Incident?",
