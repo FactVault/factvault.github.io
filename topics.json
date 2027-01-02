@@ -196,7 +196,10 @@
     "title": "Why Do False Memories Form so Easily in Human Cognition?",
     "category": "psychology",
     "notes": "Details experimental findings on memory reconsolidation, misinformation effects, and neural source monitoring.",
-    "done": false
+    "done": true,
+    "slug": "why-do-false-memories-form-so-easily-in-human-cognition",
+    "published": "2027-01-01",
+    "published_at": "2027-01-01T08:19:47+00:00"
   },
   {
     "title": "What Is the Impostor Phenomenon, and Who Is Most Susceptible?",
@@ -334,6 +337,42 @@
     "title": "What Do the Mawangdui Silk Manuscripts Reveal About the Early Development of Philosophical Daoism?",
     "category": "theology",
     "notes": "Paleography and manuscript discovery angle analyzing 2nd-century BCE texts uncovered in Han dynasty tombs.",
+    "done": false
+  },
+  {
+    "title": "The Bloop and Other Unidentified Underwater Sounds: What Does Hydrophone Data Actually Show?",
+    "category": "mystery",
+    "notes": "Analyze deep-sea acoustic anomalies and their likely origins in seismic or ice-related phenomena.",
+    "done": false
+  },
+  {
+    "title": "The Science of Infrasound: Can Low-Frequency Waves Explain Reports of 'Haunted' Architecture?",
+    "category": "mystery",
+    "notes": "Investigate how atmospheric conditions and building resonance contribute to sensations of dread and sightings.",
+    "done": false
+  },
+  {
+    "title": "The 'Spring-Heeled Jack' Phenomena: Tracing Victorian Urban Legends to Environmental and Social Factors",
+    "category": "mystery",
+    "notes": "Examine how mass panic and early media sensationalism shaped the narrative of 19th-century folklore monsters.",
+    "done": false
+  },
+  {
+    "title": "Carbon Monoxide Poisoning and the 'Haunted' Home: A Clinical Perspective on Modern Ghost Sightings",
+    "category": "mystery",
+    "notes": "Explore the evidence linking environmental toxins to auditory and visual hallucinations in residential settings.",
+    "done": false
+  },
+  {
+    "title": "The Fate of the Franklin Expedition: What Forensic Anthropology Reveals About the Lost Crew",
+    "category": "mystery",
+    "notes": "Examine the physical evidence of lead poisoning and scurvy in the remains of the ill-fated 1845 Arctic voyage.",
+    "done": false
+  },
+  {
+    "title": "The Psychology of 'Cursed' Artifacts: Why Do We Attribute Agency to Inanimate Objects?",
+    "category": "mystery",
+    "notes": "Investigate cognitive biases like the endowment effect and illusory correlation in the context of famous historical 'curses'.",
     "done": false
   }
 ]
